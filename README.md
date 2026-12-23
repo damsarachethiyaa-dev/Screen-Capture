@@ -14,7 +14,7 @@
   <br />
 
   <p>
-    <a href="https://github.com/damsarachethiyaa-dev/Screen-Capture/raw/main/dist/ScreenToChatGPT.exe"><img src="https://img.shields.io/badge/DOWNLOAD-SCREENTOCHATGPT.EXE-00e676?style=for-the-badge&labelColor=23272e&logo=windows&logoColor=white" alt="DOWNLOAD SCREENTOCHATGPT.EXE" /></a>
+    <a href="https://github.com/damsarachethiyaa-dev/Screen-Capture/releases/latest/download/ScreenToChatGPT.exe"><img src="https://img.shields.io/badge/DOWNLOAD-SCREENTOCHATGPT.EXE-00e676?style=for-the-badge&labelColor=23272e&logo=windows&logoColor=white" alt="DOWNLOAD SCREENTOCHATGPT.EXE" /></a>
     &nbsp;
     <a href="https://damsarachethiyaa-dev.github.io/github-portfolio/#projects"><img src="https://img.shields.io/badge/PORTFOLIO-CASE_STUDY-7c4dff?style=for-the-badge&labelColor=23272e&logo=googlechrome&logoColor=white" alt="PORTFOLIO CASE STUDY" /></a>
   </p>
@@ -61,7 +61,7 @@
 - 🤖 **Automated ChatGPT Desktop Injection:** Brings the official Windows ChatGPT desktop application to the foreground, attaches all screenshots in sequence, pastes your prompt, and prepares it for instant review or automatic submission.
 - 🌐 **Direct OpenAI API Mode (`screen_to_chatgpt.py`):** Headless CLI mode that encodes screenshots into high-detail base64 images and streams GPT-4o responses directly to your terminal.
 - 🎯 **Tailored Trading & Dev Presets:** Pre-configured prompts for reading order flow (ATAS / TradingView charts), key support/resistance levels, delta divergences, and code debugging.
-- 📦 **Zero-Install Standalone EXE:** Comes pre-packaged with PyInstaller (`dist/ScreenToChatGPT.exe`) — run it on any Windows computer with zero setup!
+- 📦 **Zero-Install Standalone EXE:** Download `ScreenToChatGPT.exe` from [Releases](https://github.com/damsarachethiyaa-dev/Screen-Capture/releases/latest) — run it on any Windows computer with zero setup!
 
 ---
 
@@ -69,10 +69,7 @@
 
 No Python installation required!
 
-1. Navigate to the `dist/` directory:
-   ```text
-   dist/ScreenToChatGPT.exe
-   ```
+1. Download `ScreenToChatGPT.exe` from the [latest release](https://github.com/damsarachethiyaa-dev/Screen-Capture/releases/latest).
 2. Double-click **`ScreenToChatGPT.exe`** to launch the GUI.
 3. Keep the **ChatGPT desktop app** open in the background.
 4. Press **`Ctrl + Alt + G`** anytime to capture your screens and inject them directly into ChatGPT!
