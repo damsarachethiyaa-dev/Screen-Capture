@@ -1,102 +1,48 @@
 #!/usr/bin/env python3
-"""Capture every connected monitor and ask ChatGPT (GPT-4o) about them.
+"""Capture every monitor, ask an OpenAI model about it and print the answer.
 
-Usage:
-    python screen_to_chatgpt.py ["your question"] [--keep] [--save-dir DIR]
+    python screen_to_chatgpt.py ["your question"] [--model NAME] [--keep]
 
-Requires the OPENAI_API_KEY environment variable to be set.
+Uses the OPENAI_API_KEY environment variable, or the key saved in the app.
 """
 
 import argparse
-import base64
-import datetime
 import os
 import sys
 
-import mss
-import mss.tools
-from openai import OpenAI
+from screentochatgpt import config, openai_client, screens
 
-DEFAULT_PROMPT = (
-    "Describe what's on my screen(s). Point out anything that looks "
-    "important, broken, or actionable."
-)
-MODEL = "gpt-4o"
-
-
-def capture_screens(save_dir):
-    os.makedirs(save_dir, exist_ok=True)
-    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    paths = []
-    with mss.mss() as sct:
-        for i, monitor in enumerate(sct.monitors[1:], start=1):
-            shot = sct.grab(monitor)
-            path = os.path.join(save_dir, f"screen_{timestamp}_{i}.png")
-            mss.tools.to_png(shot.rgb, shot.size, output=path)
-            paths.append(path)
-    return paths
-
-
-def encode_image(path):
-    with open(path, "rb") as f:
-        return base64.b64encode(f.read()).decode("utf-8")
-
-
-def ask_chatgpt(image_paths, prompt, api_key):
-    client = OpenAI(api_key=api_key)
-    content = [{"type": "text", "text": prompt}]
-    for path in image_paths:
-        b64 = encode_image(path)
-        content.append({
-            "type": "image_url",
-            "image_url": {"url": f"data:image/png;base64,{b64}", "detail": "high"},
-        })
-
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[{"role": "user", "content": content}],
-    )
-    return response.choices[0].message.content
+DEFAULT_PROMPT = ("Describe what's on my screens. Point out anything that looks "
+                  "important, broken, or actionable.")
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "prompt", nargs="?", default=DEFAULT_PROMPT,
-        help="Question to ask about your screens",
-    )
-    parser.add_argument(
-        "--save-dir", default="screenshots",
-        help="Where to save captured screenshots (default: ./screenshots)",
-    )
-    parser.add_argument(
-        "--keep", action="store_true",
-        help="Keep the screenshot files after sending (default: delete them)",
-    )
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("prompt", nargs="?", default=DEFAULT_PROMPT)
+    parser.add_argument("--model", default=config.DEFAULTS["api_model"])
+    parser.add_argument("--keep", action="store_true", help="keep the screenshots afterwards")
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
 
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if not api_key:
-        sys.exit(
-            "OPENAI_API_KEY is not set. In PowerShell:\n"
-            '  $env:OPENAI_API_KEY = "sk-..."\n'
-            "(or setx OPENAI_API_KEY \"sk-...\" to persist it)"
-        )
+    key = os.environ.get("OPENAI_API_KEY") or config.load_api_key()
+    if not key:
+        sys.exit('No OpenAI key found. In PowerShell: $env:OPENAI_API_KEY = "sk-..."')
 
-    print("Capturing screens...")
-    paths = capture_screens(args.save_dir)
-    print(f"Captured {len(paths)} screen(s): {', '.join(paths)}")
-
-    print("Asking ChatGPT...")
+    paths = screens.capture([s["id"] for s in screens.list_screens()])
+    print(f"Captured {len(paths)} screen(s). Asking {args.model}...\n")
     try:
-        answer = ask_chatgpt(paths, args.prompt, api_key)
+        message = openai_client.user_message(args.prompt, paths)
+        for piece in openai_client.stream(key, args.model, [message]):
+            print(piece, end="", flush=True)
+        print()
+    except openai_client.ApiError as exc:
+        sys.exit(str(exc))
     finally:
-        if not args.keep:
-            for p in paths:
-                os.remove(p)
-
-    print("\n--- ChatGPT response ---\n")
-    print(answer)
+        for path in paths:
+            if args.keep:
+                print(path)
+            else:
+                os.remove(path)
 
 
 if __name__ == "__main__":

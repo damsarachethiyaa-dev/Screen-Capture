@@ -9,7 +9,7 @@
   ### Desktop App — Windows
 
   **Capture every monitor. Ask the AI in one keystroke.**  
-  *Multi-monitor capture • global hotkey • ChatGPT desktop injection • direct GPT-4o analysis.*
+  *Pick your screens, press one hotkey, and the pictures and your prompt are waiting in ChatGPT.*
 
   <br />
 
@@ -24,13 +24,13 @@
     &nbsp;
     <img src="https://img.shields.io/badge/PYTHON-3.10+-3776AB?style=for-the-badge&labelColor=23272e&logo=python&logoColor=white" alt="PYTHON 3.10+" />
     &nbsp;
-    <img src="https://img.shields.io/badge/AI-CHATGPT_%7C_GPT--4O-412991?style=for-the-badge&labelColor=23272e&logo=openai&logoColor=white" alt="AI CHATGPT | GPT-4O" />
+    <img src="https://img.shields.io/badge/AI-CHATGPT_%7C_OPENAI_API-412991?style=for-the-badge&labelColor=23272e&logo=openai&logoColor=white" alt="AI CHATGPT | OPENAI API" />
     &nbsp;
     <img src="https://img.shields.io/badge/HOTKEY-CTRL_+_ALT_+_G-FFB300?style=for-the-badge&labelColor=23272e" alt="HOTKEY CTRL + ALT + G" />
   </p>
 
   <p>
-    <img src="docs/readme-stats.svg" width="606" alt="Global hotkey Ctrl Alt G, multi-monitor capture, GPT-4o visual analysis" />
+    <img src="docs/readme-stats.svg" width="606" alt="Global hotkey Ctrl Alt G, multi-monitor capture, AI visual analysis" />
   </p>
 
 
@@ -40,134 +40,88 @@
 
 ---
 
-## 📑 Table of Contents
+<p align="center"><img src="docs/app.png" width="900" alt="ScreenToChatGPT: live previews of three monitors in their real arrangement, saved prompts, and the capture button" /></p>
 
-1. [Key Features](#-key-features)
-2. [Quick Start (Pre-Built Executable)](#-quick-start-pre-built-executable)
-3. [Running from Source](#-running-from-source)
-4. [How It Works](#-how-it-works)
-5. [Global Hotkeys & Prompt Presets](#-global-hotkeys--prompt-presets)
-6. [Building the Standalone .EXE](#-building-the-standalone-exe)
-7. [Project Structure](#-project-structure)
-8. [Author](#-author)
+## Features
 
----
+- **Your real desk on screen.** Live previews of every monitor in their actual arrangement. Click one to skip it or bring it back.
+- **Works from any app.** `Ctrl + Alt + G` captures your screens, `Ctrl + Alt + A` captures an area you drag. Both can be changed in Settings.
+- **Both ChatGPT desktop apps.** Choose ChatGPT or ChatGPT Classic. If it isn't running, it is opened for you.
+- **Checks every step.** The message box is found through Windows accessibility, not guessed click positions. The app confirms that the pictures arrived before it goes on.
+- **Your things stay yours.** Your clipboard is put back after a capture, and text you had already typed in ChatGPT is kept.
+- **Send for me.** Turn it on to send automatically once the upload has finished. When ChatGPT is in Codex mode it never sends on its own, because Codex can act on your PC.
+- **Answers in the app.** Add your own OpenAI API key to get streamed answers and ask follow-ups without opening ChatGPT.
+- **Saved prompts.** Edit, rename, delete, or save new ones. Prompts from version 1 are imported.
+- **Tray icon.** Close the window and the hotkeys keep working.
 
-## ✨ Key Features
+## Quick start
 
-- 🖥️ **Full Multi-Monitor Support:** Automatically detects every connected monitor and captures high-resolution screenshots without cursor latency.
-- ⚡ **Global Hotkey (`Ctrl + Alt + G`):** Trigger instant screen capture and AI injection from any application, game, or trading chart in the background.
-- 🎨 **Dark Modern GUI (`capture_gui.py`):** Live thumbnails of every connected display, monitor toggles (select which screens to capture), and custom prompt editors.
-- 🤖 **Automated ChatGPT Desktop Injection:** Brings the official Windows ChatGPT desktop application to the foreground, attaches all screenshots in sequence, pastes your prompt, and prepares it for instant review or automatic submission.
-- 🌐 **Direct OpenAI API Mode (`screen_to_chatgpt.py`):** Headless CLI mode that encodes screenshots into high-detail base64 images and streams GPT-4o responses directly to your terminal.
-- 🎯 **Tailored Trading & Dev Presets:** Pre-configured prompts for reading order flow (ATAS / TradingView charts), key support/resistance levels, delta divergences, and code debugging.
-- 📦 **Zero-Install Standalone EXE:** Download `ScreenToChatGPT.exe` from [Releases](https://github.com/damsarachethiyaa-dev/Screen-Capture/releases/latest) — run it on any Windows computer with zero setup!
+1. Download `ScreenToChatGPT.exe` from the [latest release](https://github.com/damsarachethiyaa-dev/Screen-Capture/releases/latest) and run it. Nothing to install.
+2. Choose where captures go: ChatGPT, ChatGPT Classic, or **Answer here**.
+3. Press `Ctrl + Alt + G`.
 
----
+It needs Windows 10 (2004 or newer) or Windows 11, and the Microsoft Edge WebView2 Runtime, which Windows 11 already includes.
 
-## 🚀 Quick Start (Pre-Built Executable)
+## Privacy
 
-No Python installation required!
+- Pictures go only where you send them: the ChatGPT app you chose, or OpenAI's API when you use **Answer here**.
+- Temporary captures are kept in `%LOCALAPPDATA%\ScreenToChatGPT\captures`. Ones older than a day are removed when the app starts.
+- Your API key is encrypted with Windows data protection and can only be read by your Windows account.
 
-1. Download `ScreenToChatGPT.exe` from the [latest release](https://github.com/damsarachethiyaa-dev/Screen-Capture/releases/latest).
-2. Double-click **`ScreenToChatGPT.exe`** to launch the GUI.
-3. Keep the **ChatGPT desktop app** open in the background.
-4. Press **`Ctrl + Alt + G`** anytime to capture your screens and inject them directly into ChatGPT!
+## Run from source
 
----
+Needs Python 3.10 or newer.
 
-## 🛠️ Running from Source
-
-### Prerequisites
-- **Python:** 3.10 or higher
-- **Windows:** 10 / 11
-
-### 1. Install Dependencies
 ```bash
 pip install -r requirements.txt
-pip install pyautogui pygetwindow pywin32 pillow
-```
-
-### 2. Launch the Desktop GUI
-```bash
 python capture_gui.py
 ```
 
-### 3. Or Run the CLI API Mode
-To query OpenAI GPT-4o directly without opening the ChatGPT desktop app:
+There are two command-line tools as well:
+
 ```powershell
-# Set your API key
+# Put every screen in the ChatGPT app (add --send to send it)
+python screen_to_chatgpt_desktop.py "What should I look at first?"
+
+# Ask an OpenAI model and print the answer
 $env:OPENAI_API_KEY = "sk-..."
-
-# Run direct capture & visual analysis
-python screen_to_chatgpt.py "Analyze these trading charts and identify any potential reversal patterns."
+python screen_to_chatgpt.py "Describe my screens" --model gpt-6.1-terra
 ```
 
----
-
-## 💡 How It Works
-
-```mermaid
-flowchart TD
-    User["Trader / Developer (Presses Ctrl+Alt+G)"] --> GUI["ScreenToChatGPT Engine"]
-    GUI -->|"mss multi-monitor grab"| Screens["High-Res Screenshots (Monitors 1, 2, 3)"]
-    Screens -->|"Win32 Clipboard Stream"| Dispatcher{"Mode Selection"}
-    Dispatcher -->|"Desktop App Mode"| ChatGPTApp["ChatGPT Desktop App (Windows)"]
-    Dispatcher -->|"OpenAI API Mode"| GPT4o["OpenAI GPT-4o Vision API"]
-    ChatGPTApp --> Output1["Images attached + Prompt typed ready for send"]
-    GPT4o --> Output2["Terminal Markdown Analysis"]
-```
-
----
-
-## ⌨️ Global Hotkeys & Prompt Presets
-
-### Default Hotkey:
-- **`Ctrl + Alt + G`**: Captures enabled monitors, focuses the ChatGPT desktop application, attaches images, and pastes the selected prompt preset.
-
-### Built-in Presets:
-1. **Order Flow Read:** Deep inspection of absorption, exhaustion, delta divergences, and liquidity sweeps.
-2. **Key Levels:** Locates support/resistance, high-volume nodes, and order blocks.
-3. **General Screen Inspection:** Comprehensive overview identifying actionable items or bugs on screen.
-4. **Code & Debug Review:** Identifies exceptions, stack traces, and formatting issues in active IDE windows.
-
-All presets are fully editable in the GUI and persist automatically to `screens_to_chatgpt_config.json`.
-
----
-
-## 📦 Building the Standalone .EXE
-
-To rebuild the standalone executable using PyInstaller:
+## Build the exe
 
 ```bash
 pip install pyinstaller
 pyinstaller ScreenToChatGPT.spec
 ```
 
-The compiled binary will be placed in `dist/ScreenToChatGPT.exe` with bundled icons and manifest permissions.
+The result is `dist/ScreenToChatGPT.exe`.
 
----
+## Tests
 
-## 📂 Project Structure
-
-```text
-Screen-Capture/
-├── capture_gui.py                 # Full dark-theme Tkinter GUI with monitor previews & hotkeys
-├── screen_to_chatgpt_desktop.py   # Windows automation script (clipboard & window management)
-├── screen_to_chatgpt.py           # Headless OpenAI GPT-4o vision CLI utility
-├── create_icon.py                 # Icon generator script
-├── app.ico / app_preview.png      # Application graphics and branding assets
-├── requirements.txt               # Python package dependencies
-├── ScreenToChatGPT.spec           # PyInstaller build specification
-├── dist/
-│   ├── ScreenToChatGPT.exe        # Compiled ready-to-run Windows executable (~21 MB)
-│   └── screens_to_chatgpt_config.json # User settings and saved prompt presets
-└── README.md                      # Complete project documentation
+```bash
+pip install pytest
+pytest
 ```
 
----
+`python tests/fake_openai.py` starts a local stand-in for the OpenAI API, so you can try **Answer here** without a key.
 
-## 👤 Author
+## Project structure
 
-- **Developer:** [Chethiya Rathnasekara](https://github.com/damsarachethiyaa-dev)
-- **Repository:** [https://github.com/damsarachethiyaa-dev/Screen-Capture](https://github.com/damsarachethiyaa-dev/Screen-Capture)
+```text
+capture_gui.py                 Starts the app
+screentochatgpt/
+  app.py                       Window, engine and what the page can call
+  target.py                    Finds and drives the ChatGPT apps
+  screens.py, area.py          Monitor previews, captures, area picker
+  openai_client.py             Streaming client for the OpenAI API
+  shell.py, keys.py            Hotkeys, tray icon, key presses
+  clipboard.py, config.py      Clipboard restore, settings, encrypted key
+  ui/                          The interface (HTML, CSS, JavaScript)
+screen_to_chatgpt_desktop.py   Command line: to the ChatGPT app
+screen_to_chatgpt.py           Command line: OpenAI API
+```
+
+## Author
+
+[Chethiya Rathnasekara](https://github.com/damsarachethiyaa-dev)

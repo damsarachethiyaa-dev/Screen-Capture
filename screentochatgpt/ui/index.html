@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScreenToChatGPT</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="app">
+  <section id="stage">
+    <div id="desk" role="group" aria-label="Screens to capture"></div>
+
+    <div id="prompts">
+      <div id="chips" role="group" aria-label="Saved prompts"></div>
+      <div id="saveSlot"></div>
+      <button class="icon" id="settingsBtn" aria-label="Settings" title="Settings">&#xE713;</button>
+    </div>
+
+    <div id="composer">
+      <textarea id="prompt" aria-label="Prompt" spellcheck="false"
+        placeholder="What should ChatGPT look at? Leave empty to send only the pictures."></textarea>
+      <div id="tools">
+        <button id="targetBtn" class="quiet" aria-haspopup="menu" aria-expanded="false"></button>
+        <label class="switch app-only"><input type="checkbox" id="new_chat"><i></i>New chat</label>
+        <label class="switch app-only"><input type="checkbox" id="auto_send"><i></i>Send for me</label>
+        <span class="gap"></span>
+        <button id="areaBtn" class="outline"><span class="glyph">&#xE7A8;</span>Area</button>
+        <button id="captureBtn" class="solid"><span id="captureText">Capture</span><kbd id="captureKey"></kbd></button>
+      </div>
+    </div>
+
+    <div id="status" role="status" aria-live="polite"><i></i><span id="statusText"></span><span id="statusAction"></span>
+      <span class="gap"></span><button id="showAnswer" hidden>Show answer</button></div>
+  </section>
+
+  <aside id="answer" aria-label="Answer" inert>
+    <header><h2>Answer</h2><span class="gap"></span>
+      <button class="icon" id="copyBtn" aria-label="Copy answer" title="Copy answer">&#xE8C8;</button>
+      <button class="icon" id="closeAnswer" aria-label="Close answer" title="Close">&#xE8BB;</button></header>
+    <div id="thread" tabindex="0"></div>
+    <form id="follow">
+      <textarea id="followText" rows="1" aria-label="Follow-up question" placeholder="Ask a follow-up"></textarea>
+      <button class="icon" id="followBtn" aria-label="Ask">&#xE74A;</button>
+    </form>
+  </aside>
+</main>
+
+<div id="scrim"></div>
+<aside id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" inert>
+  <header><h2 id="settingsTitle">Settings</h2><span class="gap"></span>
+    <button class="icon" id="closeSettings" aria-label="Close settings">&#xE8BB;</button></header>
+  <div class="scroll">
+    <h3>Shortcuts</h3>
+    <div class="row"><span>Capture screens</span><button class="key" data-hotkey="capture"></button></div>
+    <div class="row"><span>Capture an area</span><button class="key" data-hotkey="area"></button></div>
+    <p class="note" id="hotkeyNote" aria-live="polite">Click a shortcut, then press the new keys.</p>
+
+    <h3>Window</h3>
+    <label class="row"><span>Keep on top of other windows</span><span class="switch"><input type="checkbox" id="keep_on_top"><i></i></span></label>
+    <label class="row"><span>Keep running in the tray when closed</span><span class="switch"><input type="checkbox" id="close_to_tray"><i></i></span></label>
+
+    <h3>Pictures</h3>
+    <label class="row"><span>Save a copy of every capture</span><span class="switch"><input type="checkbox" id="save_captures"><i></i></span></label>
+    <p class="note">Copies go to Pictures\ScreenToChatGPT. <button class="link" id="openPictures">Open folder</button></p>
+
+    <h3>Answers in this window</h3>
+    <p class="note first">Uses your own OpenAI API key, billed by OpenAI and separate from a ChatGPT plan. The key is encrypted on this PC.</p>
+    <form id="keyForm" class="row">
+      <input type="password" id="apiKey" aria-label="OpenAI API key" autocomplete="off" spellcheck="false" placeholder="OpenAI API key">
+      <button class="outline" id="saveKey">Save key</button>
+    </form>
+    <div id="keySaved" class="row" hidden><span>Key saved</span><button class="outline" id="forgetKey">Remove key</button></div>
+    <p class="note" id="keyNote" aria-live="polite"></p>
+    <label class="row"><span>Model</span><select id="api_model"></select></label>
+    <p class="note" id="version"></p>
+  </div>
+</aside>
+<div id="menu" role="menu" hidden></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
